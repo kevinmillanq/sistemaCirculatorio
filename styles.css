@@ -1,0 +1,371 @@
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #222;
+  background: radial-gradient(circle at top, rgba(255,255,255,0.92), rgba(240, 247, 255, 0.95) 40%),
+    linear-gradient(180deg, #ebf3ff 0%, #f7faff 100%);
+  background-attachment: fixed;
+}
+
+/* ===================== NAVBAR ===================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(135deg, #900e1e, #d62828);
+  color: white;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 30px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.navbar .logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.navbar .menu {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar .menu a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: background 0.25s;
+}
+
+.navbar .menu a:hover {
+  background: rgba(255,255,255,0.18);
+}
+
+/* ===================== LAYOUT GENERAL ===================== */
+.page {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: 60px;
+}
+
+section.pagina {
+  scroll-margin-top: 90px;
+  display: grid;
+  gap: 24px;
+}
+
+.titulo-seccion {
+  text-align: center;
+  color: #900e1e;
+  font-size: clamp(1.9rem, 2.6vw, 2.6rem);
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.intro-seccion {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #333;
+}
+
+/* ===================== CARD BASE ===================== */
+.card {
+  background: #ffffff;
+  border-radius: 26px;
+  border: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 20px 40px rgba(15, 39, 79, 0.12);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 10px;
+  background: linear-gradient(90deg, #4b81dd 0%, #021431 100%);
+}
+
+.card h2, .card h3 {
+  text-align: center;
+  color: #900e1e;
+  margin: 0 0 16px;
+}
+
+.card h2 { font-size: 1.5rem; }
+.card h3 { font-size: 1.2rem; }
+
+.card p, .card li {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #333;
+  margin: 0 0 14px;
+}
+
+.card ul {
+  padding-left: 1.3rem;
+  margin: 0 0 6px;
+}
+
+.card li {
+  margin-bottom: 0.85rem;
+}
+
+.card strong {
+  color: #0f4c90;
+}
+
+/* Espacio reservado para imagen: no rompe el diseño, mantiene proporción fija */
+.img-placeholder {
+  width: fit-content;
+  height: fit-content;
+  margin: 4px auto 22px auto;
+  padding: 8px;
+  background: #f8fbff;
+  border:none;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  color: #6d87ad;
+}
+
+.img-placeholder .icono {
+  font-size: 1.8rem;
+}
+
+.img-placeholder span {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Si en el futuro se agrega una imagen real, esta clase la deja lista */
+.img-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+  .card {
+    padding: 24px;
+  }
+}
+
+/* ===================== HERO (Inicio) ===================== */
+.hero {
+  scroll-margin-top: 90px;
+  background: linear-gradient(135deg, #ffffff 0%, #eaf2ff 100%);
+  border-radius: 26px;
+  border: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 20px 40px rgba(15, 39, 79, 0.12);
+  padding: 56px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 10px;
+  background: linear-gradient(90deg, #ff0000 0%, #f15a3f 100%);
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.hero-texto {
+  flex: 1 1 380px;
+}
+
+.hero-imagen {
+  flex: 1 1 320px;
+}
+
+.hero-etiqueta {
+  display: inline-block;
+  background: rgba(26, 95, 210, 0.1);
+  color: #1a5fd2;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+  letter-spacing: 0.03em;
+}
+
+.hero-texto h1 {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  color: #900e1e;
+  margin: 0 0 18px;
+  line-height: 1.15;
+}
+
+.hero-texto p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #333;
+  margin: 0 0 28px;
+  max-width: 480px;
+}
+
+.hero-botones {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 28px;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primario {
+  background: linear-gradient(90deg, #1a5fd2 0%, #00399c 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 20px rgba(26, 95, 210, 0.3);
+}
+
+.btn-secundario {
+  background: #ffffff;
+  color: #900e1e;
+  border: 2px solid #900e1e;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.img-placeholder-hero {
+  width: fit-content;
+  height: fit-content;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 40px 28px;
+    text-align: center;
+  }
+  .hero-content {
+    justify-content: center;
+  }
+  .hero-texto p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-botones {
+    justify-content: center;
+  }
+  .img-placeholder-hero {
+    height: 240px;
+  }
+}
+
+/* ===================== CARDS HORIZONTALES (en columna) ===================== */
+.grid-vertical {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.card-horizontal {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 28px 32px;
+}
+
+.card-horizontal .contenido {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-horizontal h2 {
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.card-horizontal p {
+  margin: 0 0 10px;
+}
+
+.card-horizontal p:last-child {
+  margin-bottom: 0;
+}
+
+.card-horizontal ul {
+  margin-top: 6px;
+}
+
+.img-placeholder-side {
+  width: 220px;
+  height: 140px;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .card-horizontal {
+    flex-direction: column;
+    text-align: center;
+  }
+  .card-horizontal h2 {
+    text-align: center;
+  }
+  .img-placeholder-side {
+    width: 85%;
+    height: 170px;
+  }
+}
